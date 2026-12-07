@@ -1,0 +1,40 @@
+{
+  "inputs": [
+    {
+      "id": "atlassian-username",
+      "type": "promptString",
+      "description": "Atlassian username (email)"
+    },
+    {
+      "id": "atlassian-api-token",
+      "type": "promptString",
+      "description": "Atlassian API token",
+      "password": true
+    }
+  ],
+  "servers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "X-MCP-Toolsets": "repos,pull_requests"
+      }
+    },
+    "atlassian": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "mcp-atlassian"
+      ],
+      "env": {
+        "JIRA_URL": "https://yourname.atlassian.net",
+        "JIRA_USERNAME": "${input:atlassian-username}",
+        "JIRA_API_TOKEN": "${input:atlassian-api-token}",
+        "CONFLUENCE_URL": "https://yourname.atlassian.net/wiki",
+        "CONFLUENCE_USERNAME": "${input:atlassian-username}",
+        "CONFLUENCE_API_TOKEN": "${input:atlassian-api-token}",
+        "TOOLSETS": "default"
+      }
+    }
+  }
+}
